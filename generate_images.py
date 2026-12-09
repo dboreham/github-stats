@@ -66,9 +66,10 @@ async def generate_languages(s: Stats) -> None:
     for i, (lang, data) in enumerate(sorted_languages):
         color = data.get("color")
         color = color if color is not None else "#000000"
-        # Language share is a rough measure: show whole percentages only
+        # Language share is a rough measure: show whole percentages only.
+        # "<" must be escaped because the output is XML (SVG)
         prop = data.get("prop", 0)
-        percent = "<1%" if round(prop) < 1 else f"{prop:.0f}%"
+        percent = "&lt;1%" if round(prop) < 1 else f"{prop:.0f}%"
         progress += (
             f'<span style="background-color: {color};'
             f'width: {data.get("prop", 0):0.3f}%;" '
