@@ -64,12 +64,31 @@ For more information on inaccuracies, see issue
 
 <!-- TODO: Add details and screenshots -->
 
-1. Create a personal access token (not the default GitHub Actions token) using
-   the instructions
-   [here](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token).
-   Personal access token must have permissions: `read:user` and `repo`. Copy
-   the access token when it is generated – if you lose it, you will have to
-   regenerate the token.
+1. Create a **classic** personal access token (not the default GitHub Actions
+   token) on the [personal access tokens (classic)
+   page](https://github.com/settings/tokens), using the instructions
+   [here](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic).
+   Copy the access token when it is generated – if you lose it, you will have
+   to regenerate the token.
+   - Select only the `read:user` and `repo` scopes. `repo` is needed to read
+     private repositories; no other scopes are required.
+   - Set an expiration date (for example, one year) rather than "No
+     expiration". GitHub emails you before the token expires; when it does,
+     regenerate it and update the `ACCESS_TOKEN` secret (step 4). Until then
+     the workflow will fail.
+   - If any organization you contribute to uses SAML single sign-on, click
+     "Configure SSO" next to the token on the tokens page and authorize it for
+     that organization. Otherwise that organization's private repositories are
+     silently left out of the statistics.
+   - Why not a fine-grained token? A fine-grained token can only access
+     repositories belonging to a single owner (your account *or* one
+     organization), so contributions to other organizations' repositories
+     would be missing from the statistics. A fine-grained token is only a good
+     choice if nearly all of your contributions are to repositories under one
+     owner.
+   - The token is visible only to this repository's code and its
+     dependencies, which are pinned to exact versions and verified by hash in
+     [`requirements.txt`](requirements.txt).
    - Some users are reporting that it can take a few minutes for the personal
      access token to work. For more, see 
      [#30](https://github.com/jstrieb/github-stats/issues/30).
@@ -104,13 +123,24 @@ For more information on inaccuracies, see issue
    Page](../../actions?query=workflow%3A"Generate+Stats+Images") and press "Run
    Workflow" on the right side of the screen to generate images for the first
    time. 
-   - The images will be automatically regenerated every 24 hours, but they can
-     be regenerated manually by running the workflow this way.
+   - The images will be automatically regenerated once a week (on Mondays),
+     but they can be regenerated manually by running the workflow this way.
 7. Take a look at the images that have been created in the
    [`generated`](generated) folder.
-8. To add your statistics to your GitHub Profile README, copy and paste the
-   following lines of code into your markdown content. Change the `username`
-   value to your GitHub username.
+8. To show your statistics on your GitHub profile page, add them to your
+   profile README. There is no setting for this in the profile UI: the profile
+   README is the `README.md` of a special public repository whose name is
+   exactly your username (for example, `username/username`).
+   - If you don't have one yet, [create a new
+     repository](https://github.com/new) named after your username, make it
+     public, and tick "Add a README file". GitHub notes that it is a special
+     repository when you type the name.
+   - Its `README.md` is then displayed at the top of your profile page. See
+     [Managing your profile
+     README](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme).
+
+   Copy and paste the following lines into that `README.md`, changing
+   `username` to your GitHub username.
    ```md
    ![](https://raw.githubusercontent.com/username/github-stats/master/generated/overview.svg#gh-dark-mode-only)
    ![](https://raw.githubusercontent.com/username/github-stats/master/generated/overview.svg#gh-light-mode-only)
